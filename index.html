@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watch Ads & Earn ?1</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+      margin: 0;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: white;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 350px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1em;
+      margin: 10px 0;
+    }
+
+    button {
+      background: #ffcc00;
+      color: black;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 10px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: 0.3s;
+      width: 100%;
+      font-weight: bold;
+    }
+
+    button:hover {
+      background: #ffdb4d;
+    }
+
+    .withdraw {
+      background: #00ff88;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>?? Watch Ads & Earn ?1 Each</h1>
+    <p>Watch 1 ad = Earn ?1</p>
+    <p>Your Coins: <span id="coins">0</span></p>
+
+    <button id="watchAdBtn">? Watch Ad</button>
+    <button class="withdraw" id="withdrawBtn">?? Withdraw</button>
+  </div>
+
+  <script>
+    // Load coins from browser storage
+    let coins = localStorage.getItem("coins") ? parseInt(localStorage.getItem("coins")) : 0;
+    const coinsDisplay = document.getElementById("coins");
+    const watchAdBtn = document.getElementById("watchAdBtn");
+    const withdrawBtn = document.getElementById("withdrawBtn");
+
+    coinsDisplay.textContent = coins;
+
+    // Simulate watching ad
+    watchAdBtn.addEventListener("click", () => {
+      alert("?? Ad watched successfully! You earned ?1");
+      coins += 1;
+      coinsDisplay.textContent = coins;
+      localStorage.setItem("coins", coins);
+    });
+
+    // Withdraw feature
+    withdrawBtn.addEventListener("click", () => {
+      if (coins >= 100) {
+        alert("? ?" + coins + " will be transferred to your UPI/bank within 30 days.");
+        coins = 0;
+        localStorage.setItem("coins", coins);
+        coinsDisplay.textContent = coins;
+      } else {
+        alert("?? You need at least 100 coins to withdraw!");
+      }
+    });
+  </script>
+</body>
+</html>
